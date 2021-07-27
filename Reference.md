@@ -19,5 +19,16 @@ sound [piano, otoSynth] begin
     delay: 1.5
 end
 
+filter [amp, otoSynth, a] begin
+    out otoSynth * a
+end
+
+loop [5] begin
+    play C4 50 piano
+end
+
+in "aaa.midi" -> channel[ch2]
+out piano -> amp[piano, 1.02] -> SPEAKER
+out ch2[piano] -> SPEAKER
 
 ``` 
